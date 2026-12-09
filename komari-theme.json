@@ -2,8 +2,16 @@
   "name": "Lumina",
   "short": "Lumina",
   "description": "Komari theme",
-  "version": "1.1.6",
+  "version": "1.1.6-stable.1",
   "author": "shark & codex",
-  "url": "https://github.com/stqfdyr/komari-theme-Lumina",
-  "preview": "preview.png"
+  "url": "https://github.com/xinian5216/komari-theme-lumina-stable",
+  "preview": "preview.png",
+  "configuration": {
+    "name": {
+      "zh-CN": "Lumina 主题设置",
+      "en": "Lumina Settings"
+    },
+    "type": "redirect",
+    "data": "/?view=theme-manage"
+  }
 }

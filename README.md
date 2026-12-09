@@ -1,4 +1,6 @@
-# Lumina
+# Lumina (Komari Stable)
+
+> 本仓库为 [stqfdyr/komari-theme-Lumina](https://github.com/stqfdyr/komari-theme-Lumina) 的独立长期维护分支（原作者署名保留为 `shark & codex`），面向 [Komari Stable](https://github.com/xinian5216/komari-stable) 生态补充了主题市场包规范、私有站点登录引导与后台直达菜单等适配；详见 [`UPSTREAM.md`](./UPSTREAM.md)。
 
 Lumina 是一个面向 [Komari](https://github.com/komari-monitor/komari) 的主题，首页强调流畅度与卡片化信息密度，详情页吸收了官方主题、Mochi 与 PurCarte 的一部分交互与展示思路。
 
@@ -27,10 +29,10 @@ Lumina 是一个面向 [Komari](https://github.com/komari-monitor/komari) 的主
 
 ## 主题管理面板
 
-Lumina 自带一个前端主题管理面板，入口不是后台菜单，而是首页右上角的一枚小按钮。
+Lumina 自带一个前端主题管理面板，已登录管理员可通过以下两种方式进入：
 
-- 入口位置：登录后，首页右上角外观切换按钮旁边的滑杆图标按钮。
-- 直接访问：`/?view=theme-manage`
+- 后台侧边栏：**Lumina 主题设置**（由 `komari-theme.json` 中的 `redirect` 配置自动注入，直达 `/?view=theme-manage`）。
+- 前台快捷按钮：登录后，首页右上角外观切换按钮旁边的滑杆图标按钮（直接访问 `/?view=theme-manage`）。
 - 主要用途：集中调整 Lumina 的默认外观、首页 Ping 展示绑定与相关主题展示偏好。
 
 目前面板里主要可以做这些事情：
@@ -44,8 +46,8 @@ Lumina 自带一个前端主题管理面板，入口不是后台菜单，而是�
 
 ## 安装
 
-1. 在 [Releases](https://github.com/stqfdyr/komari-theme-Lumina/releases) 下载最新的 `Lumina-vX.Y.Z.zip`。
-2. 登录 Komari 后台，在主题管理中上传 ZIP 包并启用。
+1. **通过 Komari Stable 主题源安装（推荐）**：在后台「主题市场 → 管理源」中添加 `https://raw.githubusercontent.com/xinian5216/komari-stable/stable/theme-market/v1.json`，启用后安装或更新 `Lumina`。
+2. **手动上传 ZIP**：在 [Releases](https://github.com/xinian5216/komari-theme-lumina-stable/releases) 下载 `dist-release.zip`，登录 Komari 后台后在主题管理中上传 ZIP 包并启用。
 
 主题包内包含以下 Komari 主题所需文件：
 

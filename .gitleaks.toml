@@ -1,0 +1,13 @@
+# gitleaks configuration for Komari Theme Lumina Stable
+title = "Komari Theme Lumina Stable gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated build artifacts and dependencies are never committed"
+paths = [
+  '''(^|/)dist/.*''',
+  '''(^|/)node_modules/.*''',
+  '''\.zip$''',
+]

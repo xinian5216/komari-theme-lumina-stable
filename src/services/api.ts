@@ -626,7 +626,7 @@ export async function getPublicPingTasks(): Promise<PingTask[]> {
 }
 
 export async function getAdminPingTasks(): Promise<PingTask[]> {
-  return (await apiGet("/api/admin/ping", z.array(PingTaskSchema))) as PingTask[];
+  return (await apiGet("/api/admin/ping/", z.array(PingTaskSchema))) as PingTask[];
 }
 
 export async function saveThemeSettings(

@@ -11,6 +11,9 @@ pnpm-debug.log*
 Thumbs.db
 
 *.zip
+dist-release.zip
+dist-release.zip.sha256
+SHA256SUMS
 
 .idea/
 .vscode/

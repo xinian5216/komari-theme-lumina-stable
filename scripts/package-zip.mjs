@@ -1,17 +1,26 @@
-// Packages Lumina-vX.Y.Z.zip ready for `komari-theme.json` + `preview.png` + `dist/` drop-in.
+// Packages dist-release.zip ready for `komari-theme.json` + `preview.png` + `dist/` drop-in.
 // Uses Node's builtin zlib via a minimal zip stream (no external deps).
 
-import { createWriteStream, readdirSync, readFileSync, statSync } from "node:fs";
+import { createWriteStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
-const manifest = JSON.parse(readFileSync(resolve(root, "komari-theme.json"), "utf8"));
-const version = manifest.version ?? "0.0.0";
-const short = manifest.short ?? "Lumina";
-const outPath = resolve(root, `${short}-v${version}.zip`);
+const outPath = resolve(root, process.argv[2] || "dist-release.zip");
+
+const requiredFiles = [
+  resolve(root, "komari-theme.json"),
+  resolve(root, "preview.png"),
+  resolve(root, "dist/index.html"),
+];
+for (const file of requiredFiles) {
+  if (!existsSync(file)) {
+    console.error(`Missing required package file: ${relative(root, file)}`);
+    process.exit(1);
+  }
+}
 
 function crc32(buf) {
   const table = new Uint32Array(256);
@@ -27,7 +36,7 @@ function crc32(buf) {
 
 function walk(dir, base = dir) {
   const out = [];
-  for (const name of readdirSync(dir)) {
+  for (const name of readdirSync(dir).sort()) {
     const full = join(dir, name);
     const st = statSync(full);
     if (st.isDirectory()) out.push(...walk(full, base));
@@ -43,6 +52,11 @@ const entries = [
 ];
 
 const stream = createWriteStream(outPath);
+stream.on("error", (err) => {
+  console.error(`Failed to write ${outPath}:`, err);
+  process.exit(1);
+});
+
 let offset = 0;
 const cdEntries = [];
 
